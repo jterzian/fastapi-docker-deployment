@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    # Mapeamento de porta: localhost:8000 -> container:8000
+    ports:
+      - "8000:8000"
+    # Configuração de Volumes: Sincroniza sua pasta local com a pasta /app do container
+    volumes:
+      - .:/app
+    # Configuração de Variáveis de Ambiente
+    environment:
+      - APP_ENV=dev
+      - DATABASE_URL=sqlite:///./test.db
+    # Garante que o container rode de forma interativa se necessário
+    stdin_open: true
+    tty: true
